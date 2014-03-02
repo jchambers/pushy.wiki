@@ -1,1 +1,5 @@
-Welcome to the pushy wiki!
+## Reference material
+
+- Apple's [Local and Push Notification Programming Guide](https://developer.apple.com/library/ios/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/) is the definitive reference for the APNs protocol.
+  - The ["Provider Communication with Apple Push Notification Service"](https://developer.apple.com/library/ios/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/Chapters/CommunicatingWIthAPS.html) section explains the current (as of this writing) "Binary Interface and Notification Format."
+  - [Appendix A: Legacy Information](https://developer.apple.com/library/ios/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/Chapters/LegacyFormat.html) explains the "Simple Notification Format" and "Enhanced Notification Format." Pushy v0.3 and earlier use the "Enhanced Notification Format." Pushy v0.4 will be the first version to use the "Binary Interface and Notification Format."
