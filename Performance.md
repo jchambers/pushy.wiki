@@ -7,38 +7,38 @@ Because we know so little about how the APNs sandbox really operates, we decided
 
 ## Benchmark environment and setup
 
-The benchmark (in [`benchmark_with_mock_server`](https://github.com/relayrides/pushy/blob/benchmark_with_mock_server/src/test/java/com/relayrides/pushy/apns/BenchmarkApp.java), but soon to be merged into `master`) works by creating a `MockApnsServer` with its own event loop group and then sending notifications as quickly as possible through a `PushManager` with a separate event loop group. We loop through several iterations with different combinations of concurrent thread counts and numbers of threads in the `PushManager`'s event loop group (the server always has two threads in its group). Tests where the number of concurrent connections would be less than the number of threads in the pool are skipped because [Netty](http://netty.io/) binds one "channel" to one thread, and the excess threads would never have been used.
+The benchmark (see [`BenchmarkApp`](https://github.com/relayrides/pushy/blob/master/src/test/java/com/relayrides/pushy/apns/BenchmarkApp.java)) works by creating a `MockApnsServer` with its own event loop group and then sending notifications as quickly as possible through a `PushManager` with a separate event loop group. We loop through several iterations with different combinations of concurrent thread counts and numbers of threads in the `PushManager`'s event loop group (the server always has two threads in its group). Tests where the number of concurrent connections would be less than the number of threads in the pool are skipped because [Netty](http://netty.io/) binds one "channel" to one thread, and the excess threads would never have been used.
 
-For each test, we send 20,000 notifications and measure -- to the best of our ability -- the amount of time that passes between the first and last notification's arrival at the mock server.
+For each test, we send 100,000 notifications and measure -- to the best of our ability -- the amount of time that passes between the first and last notification's arrival at the mock server.
 
 These tests were run on a 2.3GHz i7 MacBook Pro.
 
 ## Results
 
-Without further ado, here are the benchmark results for (what will soon be) Pushy v0.3:
+Without further ado, here are the benchmark results for Pushy v0.3:
 
 | Threads | Connections | Throughput |
 |---------|-------------|------------|
-| 1       | 1           | 30.2 k/sec |
-| 1       | 2           | 34.9 k/sec |
-| 1       | 4           | 34.9 k/sec |
-| 1       | 8           | 32.5 k/sec |
-| 1       | 16          | 34.9 k/sec |
-| 1       | 32          | 27.9 k/sec |
-| 2       | 2           | 62.7 k/sec |
-| 2       | 4           | 35.1 k/sec |
-| 2       | 8           | 35.1 k/sec |
-| 2       | 16          | 33.7 k/sec |
-| 2       | 32          | 32.4 k/sec |
-| 4       | 4           | 59.7 k/sec |
-| 4       | 8           | 47.3 k/sec |
-| 4       | 16          | 69.2 k/sec |
-| 4       | 32          | 39.4 k/sec |
-| 8       | 8           | 55.9 k/sec |
-| 8       | 16          | 49.1 k/sec |
-| 8       | 32          | 36.2 k/sec |
-| 16      | 16          | 48.0 k/sec |
-| 16      | 32          | 45.9 k/sec |
+| 1       | 1           | 45.6 k/sec |
+| 1       | 2           | 46.7 k/sec |
+| 1       | 4           | 47.5 k/sec |
+| 1       | 8           | 46.8 k/sec |
+| 1       | 16          | 46.6 k/sec |
+| 1       | 32          | 44.6 k/sec |
+| 2       | 2           | 81.6 k/sec |
+| 2       | 4           | 78.1 k/sec |
+| 2       | 8           | 48.5 k/sec |
+| 2       | 16          | 47.1 k/sec |
+| 2       | 32          | 43.3 k/sec |
+| 4       | 4           | 65.7 k/sec |
+| 4       | 8           | 95.2 k/sec |
+| 4       | 16          | 63.1 k/sec |
+| 4       | 32          | 45.8 k/sec |
+| 8       | 8           | 82.0 k/sec |
+| 8       | 16          | 48.3 k/sec |
+| 8       | 32          | 47.9 k/sec |
+| 16      | 16          | 81.4 k/sec |
+| 16      | 32          | 47.8 k/sec |
 
 Unsurprisingly, we tend to achieve the highest throughput when client connections have a dedicated thread. Throughput deteriorates when lots of connections are fighting over threads (see the case with one thread and 32 connections for an extreme example).
 
