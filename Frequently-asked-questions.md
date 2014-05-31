@@ -1,3 +1,9 @@
+## Connections
+
+### My `PushManager` connects to the APNs gateway, but the gateway closes the connection immediately. Why is this happening?
+
+The most likely cause for this problem is that you're using a sandbox certificate in the production APNs environment (or vice versa). The certificate is technically valid from a TLS perspective, so the connection succeeds, but the certificate doesn't have the subject the gateway is expecting, so the gateway closes the connection as soon as it notices the mismatched subject.
+
 ## Sending notifications
 
 ### I've added a notification to a push manager's queue. When will it be sent?
