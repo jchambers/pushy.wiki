@@ -16,6 +16,12 @@ When a push manager shuts down, it will close its connections by sending known-b
 
 The more upbeat view of the situation is that if a push manager takes a notification from the queue, it will make every effort to send it as soon as quickly as possible. Push managers won't take new notifications unless they have reason to believe the notification can be sent immediately (i.e. there's at least one live connection and there are no other notifications that need to be re-sent).
 
+### I started a push manager, added a notification to the queue, and shut down the push manager. My push notification never got sent; why not?
+
+In all likelihood, the push manager shut down before it ever opened a connection to the APNs server, so it never tried to send your notification. In this case, you'll find your notification still in the push manager's public queue. You'll want to make sure the notification is taken from the queue before you shut down.
+
+If you're just trying to send a small batch of notifications, you might consider using a [`SynchronousQueue`](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/SynchronousQueue.html) as the public queue for your push manager. If you use a `SynchronousQueue`, your code will block until the push manager has taken the notification from the queue (so make sure to start the push manager first!). This will guarantee that, by the time you shut down your push manager, the push manager will have tried to send your notification. Note that this approach is not without challenges (like any blocking code, you'll want to consider timeouts and interruption), and it's probably not what you want if you're sending lots of notifications over a longer period of time with a long-lived push manager.
+
 ### Can I attach a unique ID to a push notification?
 
 Yes. You're free to write your own classes that implement `ApnsPushNotification` (and also to subclass `SimpleApnsPushNotification`). When you do so, you can attach as much additional data as you'd like (though only the data in the push notification's payload will be sent to the APNs gateway).
