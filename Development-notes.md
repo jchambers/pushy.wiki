@@ -4,6 +4,7 @@
 
 - What's the deal with the `content-length` header? HTTP/2 frames already [include a `length` header](https://httpwg.github.io/specs/rfc7540.html#FrameHeader), and the max size of an APNs payload (4kB) is already much smaller than the lower bound for a maximum frame size (16kB). It sounds like APNs payloads are always expected to be sent in a single `DATA` frame, but a `content-length` header would be most useful if splitting the content across multiple frames.
 - Why is the `apns-id` header needed? It sounds like each notification should receive a reply on the stream on which it was sent, so it seems like responses should already be associated with requests. It seems like the `apns-id` would mostly be useful if responses were sent asynchronously, or on different streams. I think we can ignore this if it's not useful to us, but I'm worried that I could be misunderstanding the model.
+  - Is the `apns-id` only sent in error responses?
 
 ### Binary APNs protocol
 
