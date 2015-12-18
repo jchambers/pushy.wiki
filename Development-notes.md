@@ -1,6 +1,11 @@
 ## Open questions
 
-### APNs protocol
+### HTTP/2
+
+- What's the deal with the `content-length` header? HTTP/2 frames already [include a `length` header](https://httpwg.github.io/specs/rfc7540.html#FrameHeader), and the max size of an APNs payload (4kB) is already much smaller than the lower bound for a maximum frame size (16kB). It sounds like APNs payloads are always expected to be sent in a single `DATA` frame, but a `content-length` header would be most useful if splitting the content across multiple frames.
+- Why is the `apns-id` header needed? It sounds like each notification should receive a reply on the stream on which it was sent, so it seems like responses should already be associated with requests. It seems like the `apns-id` would mostly be useful if responses were sent asynchronously, or on different streams. I think we can ignore this if it's not useful to us, but I'm worried that I could be misunderstanding the model.
+
+### Binary APNs protocol
 
 - [Apple's docs](https://developer.apple.com/library/ios/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/Chapters/CommunicatingWIthAPS.html) say: "If you need to send a large number of push notifications, spread them out over connections to several different gateways." The docs only list one gateway address (`gateway.push.apple.com`) and that's presumably a load balancer(?), but it would be nice to confirm that's actually what's happening.
   - It does *not* appear that any automatic load balancing is actually happening. We may need to do this ourselves (see [#62](https://github.com/relayrides/pushy/issues/62)).
