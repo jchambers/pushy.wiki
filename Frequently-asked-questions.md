@@ -1,3 +1,11 @@
+# Pushy 0.5 and newer
+
+Pushy 0.5 will be released shortly; we'll add questions here as they arise.
+
+# Pushy 0.4 and older
+
+Please note that, as of version 0.5, Pushy's design and API have changed significantly. Pushy 0.5 and newer use Apple's new HTTP/2-based protocol, and as a result don't have to deal with some of the ambiguities imposed by prior versions of the protocol. The questions below apply *exclusively* to Pushy 0.4 and older. All users are strongly encouraged to upgrade to Pushy 0.5.
+
 ## Connections
 
 ### My `PushManager` connects to the APNs gateway, but the gateway closes the connection immediately. Why is this happening?
