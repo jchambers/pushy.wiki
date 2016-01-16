@@ -1,3 +1,5 @@
+*Please note: these performance notes relate to Pushy 0.4 and earlier. Pushy 0.5 and newer, which use Apple's HTTP/2-based APNs protocol, do not need to maintain parallel connections in quite the same way.*
+
 Characterizing Pushy's performance (or the performance of *any* APNs library) is a little tricky. There are two ways you could go about it:
 
 1. Actually blast messages through the [sandbox] APNs gateway and see how long it takes them all to go through. This is a little tricky in theory because in most cases, the results will be heavily dependent upon available bandwidth. In practice, it's even trickier because you need devices to send push notifications to (or you could send a ton of notifications to one device) and also because the APNs sandbox seems to rate-limit providers significantly.
