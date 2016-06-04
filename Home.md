@@ -1,5 +1,14 @@
-* [Frequently asked questions](https://github.com/relayrides/pushy/wiki/Frequently-asked-questions) - questions that often come up on the mailing list or in tickets
-* [Reference material](https://github.com/relayrides/pushy/wiki/Reference-material) - authoritative documentation about the APNs protocol
-* [Development notes](https://github.com/relayrides/pushy/wiki/Development-notes) - things we've learned about working with APNs that aren't clearly covered in the docs
-* [Performance](https://github.com/relayrides/pushy/wiki/Performance) - benchmark data and performance considerations
-* [Certificates](https://github.com/relayrides/pushy/wiki/Certificates) - some notes and errata around requesting and exporting certificates
+## Pushy v0.5 and newer
+
+The following pages apply to the latest version of Pushy.
+
+- [Reference material](https://github.com/relayrides/pushy/wiki/Reference-material) - authoritative documentation about the APNs protocol
+- [Development notes](https://github.com/relayrides/pushy/wiki/Development-notes) - things we've learned about working with APNs that aren't clearly covered in the docs
+- [Certificates](https://github.com/relayrides/pushy/wiki/Certificates) - some notes and errata around requesting and exporting certificates
+
+## Old stuff
+
+This material applies only to Pushy 0.4 and older; Pushy 0.5 and newer use the HTTP/2-based APNs API, and the information below no longer applies.
+
+- [Frequently asked questions (v0.4 and older)](https://github.com/relayrides/pushy/wiki/Frequently-asked-questions-(v0.4-and-older)) - questions that often come up on the mailing list or in tickets
+- [Performance (v0.4 and older)](https://github.com/relayrides/pushy/wiki/Performance-(v0.4-and-older)) - benchmark data and performance considerations
