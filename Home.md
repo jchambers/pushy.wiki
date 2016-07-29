@@ -3,6 +3,7 @@
 The following pages apply to the latest version of Pushy.
 
 - [Frequently asked questions](https://github.com/relayrides/pushy/wiki/Frequently-asked-questions) - questions that often come up on the mailing list or in tickets
+- [Using Pushy in an application container](https://github.com/relayrides/pushy/wiki/Using-Pushy-in-an-application-container) - notes on using Pushy in an application container like Tomcat or JBoss
 - [Reference material](https://github.com/relayrides/pushy/wiki/Reference-material) - authoritative documentation about the APNs protocol
 - [Development notes](https://github.com/relayrides/pushy/wiki/Development-notes) - things we've learned about working with APNs that aren't clearly covered in the docs
 - [Certificates](https://github.com/relayrides/pushy/wiki/Certificates) - some notes and errata around requesting and exporting certificates
