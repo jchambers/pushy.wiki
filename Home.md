@@ -14,4 +14,4 @@ The following pages apply to the latest version of Pushy.
 This material applies only to Pushy 0.4 and older; Pushy 0.5 and newer use the HTTP/2-based APNs API, and the information below no longer applies.
 
 - [Frequently asked questions (v0.4 and older)](https://github.com/relayrides/pushy/wiki/Frequently-asked-questions-(v0.4-and-older)) - questions that often came up on the mailing list or in tickets relating to the old "binary format" versions of Pushy
-- [Performance (v0.4 and older)](https://github.com/relayrides/pushy/wiki/Performance-(v0.4-and-older)) - benchmark data and performance considerations2
+- [Performance (v0.4 and older)](https://github.com/relayrides/pushy/wiki/Performance-(v0.4-and-older)) - benchmark data and performance considerations
