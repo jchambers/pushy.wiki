@@ -7,7 +7,7 @@ The following pages apply to the latest version of Pushy.
 - [Reference material](https://github.com/relayrides/pushy/wiki/Reference-material) - authoritative documentation about the APNs protocol
 - [Development notes](https://github.com/relayrides/pushy/wiki/Development-notes) - things we've learned about working with APNs that aren't clearly covered in the docs
 - [Certificates](https://github.com/relayrides/pushy/wiki/Certificates) - some notes and errata around requesting and exporting certificates
-- [API Documentation](http://relayrides.github.io/pushy/apidocs/0.7/) - Javadoc for the latest version of Pushy
+- [API Documentation](http://relayrides.github.io/pushy/apidocs/0.9/) - Javadoc for the latest version of Pushy
 
 ## Old stuff
 
