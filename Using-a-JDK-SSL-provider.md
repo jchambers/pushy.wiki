@@ -1,5 +1,21 @@
 As of Pushy v0.9.3, Pushy depends directly on `netty-tcnative` as an SSL provider. This should work well for nearly all users, but if you're using a platform not supported by `netty-tcnative` (or have some other reason for wanting to use something else), you can use a JDK SSL provider instead. Please note that this is *not recommended* unless you have no other options.
 
+If you plan to use a JDK SSL provider, you should exclude `netty-tcnative` as a Pushy dependency. If you're using Maven, for example:
+
+```xml
+<dependency>
+    <groupId>com.relayrides</groupId>
+    <artifactId>pushy</artifactId>
+    <version>0.9.2</version>
+    <exclusions>
+        <exclusion>
+            <groupId>io.netty</groupId>
+            <artifactId>netty-tcnative-boringssl-static</artifactId>
+        </exclusion>
+    </exclusions> 
+</dependency>
+```
+
 Users who aren't using `netty-tcnative` will need to fulfill two main system requirements by other means: ALPN and ciphers.
 
 ## ALPN
