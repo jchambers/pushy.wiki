@@ -2,9 +2,7 @@
 
 If `alpn-boot` isn't set up correctly, you'll probably see an `ExceptionInInitializerError` that's ultimately caused by something like this:
 
-> ```
-Caused by: java.lang.RuntimeException: ALPN unsupported. Is your classpatch configured correctly? See http://www.eclipse.org/jetty/documentation/current/alpn-chapter.html#alpn-starting
-```
+> Caused by: java.lang.RuntimeException: ALPN unsupported. Is your classpatch configured correctly? See http://www.eclipse.org/jetty/documentation/current/alpn-chapter.html#alpn-starting
 
 Usually, this means that `alpn-boot` isn't on your *boot* classpath, which is distinct from your normal classpath. Make sure that you're passing an appropriate `-Xbootclasspath` argument to the JVM that's running your application. Some common pitfalls:
 
