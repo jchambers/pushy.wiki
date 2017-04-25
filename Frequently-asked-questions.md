@@ -13,7 +13,7 @@ Usually, this means that `alpn-boot` isn't on your *boot* classpath, which is di
 
 This may mean that your JDK doesn't have the ciphers required by HTTP/2. To the best of our knowledge, only Oracle JDK 8 ships with the requisite ciphers. If you're using something else, you may need to use an alternate JCE provider (like [Bouncy Castle](https://www.bouncycastle.org/)) or a native SSL provider via [`netty-tcnative`](https://github.com/netty/netty-tcnative) (which we recommend as a first choice anyway).
 
-### I sent a bunch of notifications, and lots (but not all) of them failed with an `Http2GoAwayException`. How come?
+### I sent a bunch of notifications, and lots (but not all) of them failed with an `Http2GoAwayException` or `ClientNotConnectedException`. How come?
 
 The odds are good that you're doing something roughly like this:
 
