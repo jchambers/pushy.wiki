@@ -1,13 +1,20 @@
-### I'm trying to use Jetty's `alpn-boot` package, but am seeing a message about "ALPN unsupported." What's wrong?
+### I'm trying to use Jetty's `alpn-boot`/`alpn-agent` package, but am seeing a message about "ALPN unsupported." What's wrong?
 
-If `alpn-boot` isn't set up correctly, you'll probably see an `ExceptionInInitializerError` that's ultimately caused by something like this:
+If `alpn-boot`/`alpn-agent` isn't set up correctly, you'll probably see an `ExceptionInInitializerError` that's ultimately caused by something like this:
 
 > Caused by: java.lang.RuntimeException: ALPN unsupported. Is your classpatch configured correctly? See http://www.eclipse.org/jetty/documentation/current/alpn-chapter.html#alpn-starting
 
-Usually, this means that `alpn-boot` isn't on your *boot* classpath, which is distinct from your normal classpath. Make sure that you're passing an appropriate `-Xbootclasspath` argument to the JVM that's running your application. Some common pitfalls:
+Usually, this means one of two things:
+
+1. `alpn-boot` isn't on your *boot* classpath, which is distinct from your normal classpath. Make sure that you're passing an appropriate `-Xbootclasspath` argument to the JVM that's running your application.
+2. You haven't set `alpn-agent` as a Java agent. This is also distinct from putting it on your normal classpath. Make sure that you're passing an appropriate `-javaagent` argument to the JVM that's running your application.
+
+Please note that you only need to use one of `alpn-agent` or `alpn-boot`. We recommend `alpn-agent`.
+
+Some common pitfalls:
 
 - The profiles from Pushy's own `pom.xml` serve as good examples, but it's important to remember that the only thing they do is set a variable that we ultimately use to set the boot classpath for our unit tests. Copying the profiles into your own project isn't enough; you'll need to make sure that you're actually setting the boot class path when you run your application.
-- If your application is running in a container of some kind (Tomcat, for example), you'll need to make sure that the container itself has an appropriate version of `alpn-boot` on its classpath.
+- If your application is running in a container of some kind (Tomcat, for example), you'll need to make sure that the container itself has *either* an appropriate version of `alpn-boot` on its classpath or `alpn-agent` set as an agent.
 
 ### My connections are failing with a `handshake_failure`. What's the problem?
 
