@@ -1,4 +1,4 @@
-## Pushy v0.5 and newer
+## Current
 
 The following pages apply to the latest version of Pushy.
 
