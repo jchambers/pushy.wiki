@@ -1,4 +1,4 @@
-Do you use Pushy? We'd love to hear about it!
+Do you use Pushy? We'd love to hear about it! Whether it's a commercial venture or an open-source project, we're always excited to learn who's using Pushy and how they're using it. This information helps us keep a clear picture of our audience and prioritize features accordingly.
 
 ## [Turo](https://turo.com/)
 
