@@ -1,6 +1,10 @@
 To make the most of Pushy in high-throughput environments, we offer these best practices to help you build the most reliable, efficient applications possible.
 
-## Use listeners to make the most of asynchronous sending
+## Long-lived resources
+
+`ApnsClient` instances are designed to stick around for a long time. They're thread-safe and can be shared between many threads in a large application. We recommend creating a single client (per APNs certificate/key), then keeping that client around for the lifetime of your application.
+
+## Asynchronous operation
 
 Pushy is designed to send lots of notifications asynchronously. Pushy returns a [Netty `Future`](http://netty.io/4.1/api/io/netty/util/concurrent/Future.html) when sending a notification, and callers can [add listeners](http://netty.io/4.1/api/io/netty/util/concurrent/Future.html#addListener-io.netty.util.concurrent.GenericFutureListener-) to those `Futures` to track the results of attempts to send notifications. Embracing asynchronous operation means that Pushy can start sending a second notification before receiving a reply to prior notifications.
 
