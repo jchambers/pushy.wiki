@@ -45,11 +45,11 @@ for (final ApnsPushNotification pushNotification : collectionOfPushNotifications
 On a timeline, it looks something like this:
 
 ```
-|- 40ms -|
- |- 40ms -|
-  |- 40ms -|
-   |- 40ms -|
-    |- 40ms -|
+|---------- 40ms ----------|
+ |---------- 40ms ----------|
+  |---------- 40ms ----------|
+   |---------- 40ms ----------|
+    |---------- 40ms ----------|
 ```
 
 You may notice that this leaves us with lots of notifications "in flight" at the same time. The APNs server allows for (at the time of this writing) 1,500 notifications in flight at any time. If we hit that limit, Pushy will buffer notifications automatically behind the scenes and send them to the server as in-flight notifications are resolved.
