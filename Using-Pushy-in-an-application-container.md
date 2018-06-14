@@ -12,3 +12,5 @@ If you're using Pushy v0.9.3 or newer, no action is required.
 ## JBoss/Wildfly-specific issues
 
 If you're using JBoss/Wildfly, you may need to take additional steps to avoid a classloader conflict that prevents `alpn-api` from being loaded as expected. This problem may manifest as an "unexpected protocol" exception when connecting to the APNs server. For details and a workaround, please see [#300](https://github.com/relayrides/pushy/issues/300).
+
+If you're using Pushy v0.13.0 or newer, no action is required because Pushy no longer depends on ALPN.
