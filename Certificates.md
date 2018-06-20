@@ -1,4 +1,4 @@
-Before you can send push notifications via Pushy (or any other APNs provider), you'll need a certificate to authenticate with with APNs gateway. Apple provides [detailed instructions](https://developer.apple.com/library/ios/documentation/IDEs/Conceptual/AppDistributionGuide/AddingCapabilities/AddingCapabilities.html#//apple_ref/doc/uid/TP40012582-CH26-SW11) for provisioning a certificate, but there are some caveats.
+Before you can send push notifications via Pushy (or any other APNs provider), you'll need a certificate to authenticate with with APNs gateway. Apple provides [detailed instructions](https://developer.apple.com/documentation/usernotifications/registering_your_app_with_apns) for provisioning a certificate, but there are some caveats.
 
 In particular, Apple's docs say:
 
