@@ -10,6 +10,7 @@ The following pages apply to the latest version of Pushy.
 - [Development notes](https://github.com/relayrides/pushy/wiki/Development-notes) - things we've learned about working with APNs that aren't clearly covered in the docs
 - [Certificates](https://github.com/relayrides/pushy/wiki/Certificates) - some notes and errata around requesting and exporting certificates
 - [API Documentation](http://relayrides.github.io/pushy/apidocs/0.13/) - Javadoc for the latest version of Pushy
+- [Migrating from java-apns](https://github.com/relayrides/pushy/wiki/Migrating-from-java-apns) - A guide for migrating from [java-apns](https://github.com/notnoop/java-apns) to Pushy
 
 ## Old stuff
 
