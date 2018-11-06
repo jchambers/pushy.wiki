@@ -84,7 +84,7 @@ while (pushNotificationSource.hasNext()) {
 
 ## Threads, concurrent connections, and performance
 
-Pushy is built on [Netty](http://netty.io/), an asynchronous event-driven network application framework. Netty relies heavily on the notion of "event loops," which execute tasks in series on a single thread. In Pushy, a single connection to the APNs server is bound to a single event loop, and thus a single thread. Callers may configure `ApnsClient` instances to open multiple concurrent connections to the APNs server and to use [`EventLoopGroups`](http://netty.io/4.1/api/io/netty/channel/EventLoopGroup.html) (essentially thread pools for event loops) of varying sizes.
+Pushy is built on [Netty](http://netty.io/), an asynchronous event-driven network application framework. Netty relies heavily on the notion of "event loops", which execute tasks in series on a single thread. In Pushy, a single connection to the APNs server is bound to a single event loop, and thus a single thread. Callers may configure `ApnsClient` instances to open multiple concurrent connections to the APNs server and to use [`EventLoopGroups`](http://netty.io/4.1/api/io/netty/channel/EventLoopGroup.html) (essentially thread pools for event loops) of varying sizes.
 
 Because connections are bound to a single event loop (which is bound to a single thread), it never makes sense to give an `ApnsClient` more threads in an event loop than concurrent connections. A client with an eight-thread `EventLoopGroup` that is configured to maintain only one connection will use one thread from the group, but the other seven will remain idle. Opening a large number of connections on a small number of threads will likely reduce overall efficiency by increasing competition for CPU time.
 
