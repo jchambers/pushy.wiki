@@ -35,3 +35,9 @@ client.disconnect();
 It's important to remember that clients operate asynchronously, and it's possible to enqueue notifications more quickly than they're actually sent to the server. It's possible to shut down the client before it ever has a chance to send some of the notifications, in which case notifications that haven't actually been sent to the server will fail with an `Http2GoAwayException`.
 
 To avoid this situation, callers should wait for the `Futures` returned by `ApnsClient#sendNotification` to complete before disconnecting the client.
+
+### What happened to the "feedback service" for getting a list of expired device tokens?
+
+While old versions of the APNs protocol had a "feedback service" that could provide a list of device tokens that had expired, that functionality has been streamlined significantly in the newer HTTP/2-based APNs API, and the feedback service has been removed from the API entirely. Instead, the APNs server will respond immediately with an `"Unregistered"` rejection reason and include a token expiration timestamp if the token has expired, and so callers no longer need to communicate with a separate service to learn about expired tokens.
+
+For Pushy in particular, that means that you can determine if a token has expired if the `PushNotificationResponse` you receive when sending a notification returns a non-`null` value for `getTokenInvalidationTimestamp()`. At the time of this writing, that will only happen if the value returned by `getRejectionReason()` is `"Unregistered"`, though there are no guarantees that won't change in the future.
