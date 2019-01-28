@@ -1,6 +1,6 @@
 ### I'm trying to use Jetty's `alpn-boot`/`alpn-agent` package, but am seeing a message about "ALPN unsupported." What's wrong?
 
-If `alpn-boot`/`alpn-agent` isn't set up correctly, you'll probably see an `ExceptionInInitializerError` that's ultimately caused by something like this:
+First and foremost, please note that since Pushy v0.13.0, _ALPN is no longer required and you do not need to use `alpn-boot`/`alpn-agent`._ We strongly recommend updating to the latest version of Pushy as a first option, but if you _must_ use `alpn-boot`/`alpn-agent` and they aren't set up correctly, you'll probably see an `ExceptionInInitializerError` that's ultimately caused by something like this:
 
 > Caused by: java.lang.RuntimeException: ALPN unsupported. Is your classpatch configured correctly? See http://www.eclipse.org/jetty/documentation/current/alpn-chapter.html#alpn-starting
 
@@ -18,7 +18,7 @@ Some common pitfalls:
 
 ### My connections are failing with a `handshake_failure`. What's the problem?
 
-This may mean that your JDK doesn't have the ciphers required by HTTP/2. To the best of our knowledge, only Oracle JDK 8 ships with the requisite ciphers. If you're using something else, you may need to use an alternate JCE provider (like [Bouncy Castle](https://www.bouncycastle.org/)) or a native SSL provider via [`netty-tcnative`](https://github.com/netty/netty-tcnative) (which we recommend as a first choice anyway).
+This may mean that your JDK doesn't have the ciphers required by HTTP/2. You may need to use a newer version of Java, an alternate JCE provider (like [Bouncy Castle](https://www.bouncycastle.org/)), or a native SSL provider via [`netty-tcnative`](https://github.com/netty/netty-tcnative).
 
 ### I sent a bunch of notifications, and lots (but not all) of them failed with an `Http2GoAwayException` or `ClientNotConnectedException`. How come?
 
