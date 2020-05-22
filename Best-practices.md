@@ -6,13 +6,13 @@ To make the most of Pushy in high-throughput environments, we offer these best p
 
 ## Asynchronous operation
 
-Pushy is designed to send lots of notifications asynchronously. Pushy returns a [Netty `Future`](http://netty.io/4.1/api/io/netty/util/concurrent/Future.html) when sending a notification, and callers can [add listeners](http://netty.io/4.1/api/io/netty/util/concurrent/Future.html#addListener-io.netty.util.concurrent.GenericFutureListener-) to those `Futures` to track the results of attempts to send notifications. Embracing asynchronous operation means that Pushy can start sending a second notification before receiving a reply to prior notifications.
+Pushy is designed to send lots of notifications asynchronously. Pushy returns a [`CompletableFuture`](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html) when sending a notification, and callers can add follow-up actions to those `CompletableFutures` to track the results of attempts to send notifications. Embracing asynchronous operation means that Pushy can start sending a second notification before receiving a reply to prior notifications.
 
 As an example, let's say it takes us about 40 microseconds to write a push notification to the network, but it takes 40 milliseconds to receive a reply from the server. If we send the notifications synchronously (i.e. we wait for a reply to one notification before sending the next), our time is dominated by waiting for a reply to the server. In fact, we're only using about 0.1% of our time actually sending notifications. At 40 milliseconds per notification, we have a maximum possible throughput of about 25 notifications per second. As an example:
 
 ```java
 for (final ApnsPushNotification pushNotification : collectionOfPushNotifications) {
-    final Future sendNotificationFuture = apnsClient.sendNotification(pushNotification);
+    final CompletableFuture sendNotificationFuture = apnsClient.sendNotification(pushNotification);
 
     // This call will block until we get a reply from the server
     final PushNotificationResponse response = sendNotificationFuture.get();
@@ -29,15 +29,12 @@ By contrast, if we send notifications as quickly as we can without waiting for a
 
 ```java
 for (final ApnsPushNotification pushNotification : collectionOfPushNotifications) {
-    final Future sendNotificationFuture = apnsClient.sendNotification(pushNotification);
+    final CompletableFuture sendNotificationFuture = apnsClient.sendNotification(pushNotification);
 
-    sendNotificationFuture.addListener(new GenericFutureListener<Future<PushNotificationResponse>>() {
-        
-        @Override
-        public void operationComplete(final Future<PushNotificationResponse> future) throws Exception {
-            // This will get called when the sever has replied and returns immediately
-            final PushNotificationResponse response = future.getNow();
-        }
+    sendNotificationFuture.whenComplete((response, cause) -> {
+        // This will get called when the sever has replied. response will
+        // be null and cause will be non-null if something went wrong when
+        // sending the notification.
     });
 }
 ```
@@ -60,7 +57,7 @@ In short, asynchronous operation allows Pushy to make the most of local resource
 
 Even though Pushy buffers notifications automatically, callers may still want to implement their own flow control layer. For example, if you try to send a billion notifications at the same time, Pushy will have to buffer all of them and will most likely run out of memory. For many users in low- or moderate-throughput environments, this may never become a problem. For users in high-throughput environments, though, controlling the number of push notifications in play is important to avoid exhausting memory.
 
-One popular tool for flow control is Java's [`Semaphore`](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/Semaphore.html). Here's a simple example for limiting the number of outstanding push notifications to 10,000:
+One popular tool for flow control is Java's [`Semaphore`](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Semaphore.html). Here's a simple example for limiting the number of outstanding push notifications to 10,000:
 
 ```java
 final Semaphore semaphore = new Semaphore(10_000);
@@ -69,15 +66,12 @@ while (pushNotificationSource.hasNext()) {
     semaphore.acquire();
     
     // Let's assume that pushNotificationSource isn't just an in-memory list of push notifications
-    final Future<PushNotificationResponse> sendFuture = apnsClient.sendNotification(pushNotificationSource.next());
+    final CompletableFuture<PushNotificationResponse> sendFuture =
+            apnsClient.sendNotification(pushNotificationSource.next());
     
-    sendFuture.addListener(new GenericFutureListener<Future<PushNotificationResponse>>() {
-        
-        @Override
-        public void operationComplete(final Future<PushNotificationResponse> future) throws Exception {
-            // Do whatever processing needs to be done
-            semaphore.release();
-        }
+    sendFuture.whenComplete((response, cause) -> {
+        // Do whatever processing needs to be done
+        semaphore.release();
     });
 }
 ```
