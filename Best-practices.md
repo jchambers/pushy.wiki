@@ -82,7 +82,9 @@ Pushy is built on [Netty](http://netty.io/), an asynchronous event-driven networ
 
 Because connections are bound to a single event loop (which is bound to a single thread), it never makes sense to give an `ApnsClient` more threads in an event loop than concurrent connections. A client with an eight-thread `EventLoopGroup` that is configured to maintain only one connection will use one thread from the group, but the other seven will remain idle. Opening a large number of connections on a small number of threads will likely reduce overall efficiency by increasing competition for CPU time.
 
-As a rule of thumb, Pushy is most efficient in terms of processing time when it has one or two threads per CPU core and one or two connections per thread. Still, lots of factors can limit overall performance:
+Additionally, the number of APNs servers in play at any given time is finite (callers can check with `dig +short api.push.apple.com` for the production environment or `dig +short api.sandbox.push.apple.com` for the sandbox environment). At the time of writing, there are eight production servers and four sandbox servers. A client that allows many more concurrent connections than there are servers to receive those connections will wind up opening multiple connections to the same server, and that arrangement is unlikely to yield any performance benefits (and may actually begin to adversely affect performance due to congestion, context-switching, and resource overhead).
+
+As a rule of thumb, Pushy is most efficient in terms of processing time when it has one or two threads per CPU core and one or two connections per thread, not to exceed more than two connections per server. Still, lots of factors can limit overall performance:
 
 - Pushy may use all available CPU time
 - Pushy may run up against network throughput limits (i.e. Pushy is generating more than a gigabit of traffic on a gigabit network connection)
